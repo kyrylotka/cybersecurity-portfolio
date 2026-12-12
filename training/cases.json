@@ -1,0 +1,380 @@
+[
+  {
+    "id": "01",
+    "title": "Windows log triage",
+    "field": "event_id",
+    "threshold": 4625,
+    "limit": "Failed logon records; not proof of compromise",
+    "records": [
+      {
+        "id": "normal",
+        "value": 4624
+      },
+      {
+        "id": "boundary",
+        "value": 4625
+      },
+      {
+        "id": "high",
+        "value": 4626
+      }
+    ]
+  },
+  {
+    "id": "02",
+    "title": "Brute force",
+    "field": "failures",
+    "threshold": 5,
+    "limit": "Account/source five-minute bucket reaches threshold",
+    "records": [
+      {
+        "id": "normal",
+        "value": 4
+      },
+      {
+        "id": "boundary",
+        "value": 5
+      },
+      {
+        "id": "high",
+        "value": 6
+      }
+    ]
+  },
+  {
+    "id": "03",
+    "title": "Phishing",
+    "field": "spf_fail",
+    "threshold": 1,
+    "limit": "SPF failure indicator; forwarding can cause false positives",
+    "records": [
+      {
+        "id": "normal",
+        "value": 0
+      },
+      {
+        "id": "boundary",
+        "value": 1
+      },
+      {
+        "id": "high",
+        "value": 2
+      }
+    ]
+  },
+  {
+    "id": "04",
+    "title": "Traffic analysis",
+    "field": "dns_queries",
+    "threshold": 20,
+    "limit": "High DNS query count in a fixed window",
+    "records": [
+      {
+        "id": "normal",
+        "value": 19
+      },
+      {
+        "id": "boundary",
+        "value": 20
+      },
+      {
+        "id": "high",
+        "value": 21
+      }
+    ]
+  },
+  {
+    "id": "05",
+    "title": "Ransomware tabletop",
+    "field": "renames",
+    "threshold": 50,
+    "limit": "Burst of file renames; benign bulk operations possible",
+    "records": [
+      {
+        "id": "normal",
+        "value": 49
+      },
+      {
+        "id": "boundary",
+        "value": 50
+      },
+      {
+        "id": "high",
+        "value": 51
+      }
+    ]
+  },
+  {
+    "id": "06",
+    "title": "Sentinel query model",
+    "field": "failures",
+    "threshold": 5,
+    "limit": "Authentication threshold model; KQL engine not executed",
+    "records": [
+      {
+        "id": "normal",
+        "value": 4
+      },
+      {
+        "id": "boundary",
+        "value": 5
+      },
+      {
+        "id": "high",
+        "value": 6
+      }
+    ]
+  },
+  {
+    "id": "07",
+    "title": "Splunk query model",
+    "field": "failures",
+    "threshold": 5,
+    "limit": "Authentication threshold model; SPL engine not executed",
+    "records": [
+      {
+        "id": "normal",
+        "value": 4
+      },
+      {
+        "id": "boundary",
+        "value": 5
+      },
+      {
+        "id": "high",
+        "value": 6
+      }
+    ]
+  },
+  {
+    "id": "08",
+    "title": "Disk artifact model",
+    "field": "deleted",
+    "threshold": 1,
+    "limit": "Synthetic deleted-file metadata; no disk image parsed",
+    "records": [
+      {
+        "id": "normal",
+        "value": 0
+      },
+      {
+        "id": "boundary",
+        "value": 1
+      },
+      {
+        "id": "high",
+        "value": 2
+      }
+    ]
+  },
+  {
+    "id": "09",
+    "title": "Memory artifact model",
+    "field": "unsigned",
+    "threshold": 1,
+    "limit": "Synthetic process metadata; no memory image parsed",
+    "records": [
+      {
+        "id": "normal",
+        "value": 0
+      },
+      {
+        "id": "boundary",
+        "value": 1
+      },
+      {
+        "id": "high",
+        "value": 2
+      }
+    ]
+  },
+  {
+    "id": "10",
+    "title": "USB artifact model",
+    "field": "connected",
+    "threshold": 1,
+    "limit": "Synthetic connection metadata; no proof of file copying",
+    "records": [
+      {
+        "id": "normal",
+        "value": 0
+      },
+      {
+        "id": "boundary",
+        "value": 1
+      },
+      {
+        "id": "high",
+        "value": 2
+      }
+    ]
+  },
+  {
+    "id": "11",
+    "title": "AD audit model",
+    "field": "stale_days",
+    "threshold": 90,
+    "limit": "Synthetic account inactivity threshold",
+    "records": [
+      {
+        "id": "normal",
+        "value": 89
+      },
+      {
+        "id": "boundary",
+        "value": 90
+      },
+      {
+        "id": "high",
+        "value": 91
+      }
+    ]
+  },
+  {
+    "id": "12",
+    "title": "Vulnerability triage",
+    "field": "cvss",
+    "threshold": 7,
+    "limit": "Synthetic finding severity threshold; no live scan",
+    "records": [
+      {
+        "id": "normal",
+        "value": 6
+      },
+      {
+        "id": "boundary",
+        "value": 7
+      },
+      {
+        "id": "high",
+        "value": 8
+      }
+    ]
+  },
+  {
+    "id": "13",
+    "title": "Threat intelligence",
+    "field": "ioc_match",
+    "threshold": 1,
+    "limit": "Synthetic indicator match; attribution not established",
+    "records": [
+      {
+        "id": "normal",
+        "value": 0
+      },
+      {
+        "id": "boundary",
+        "value": 1
+      },
+      {
+        "id": "high",
+        "value": 2
+      }
+    ]
+  },
+  {
+    "id": "14",
+    "title": "PowerShell detection",
+    "field": "encoded_flag",
+    "threshold": 1,
+    "limit": "Synthetic encoded-command flag; not proof of maliciousness",
+    "records": [
+      {
+        "id": "normal",
+        "value": 0
+      },
+      {
+        "id": "boundary",
+        "value": 1
+      },
+      {
+        "id": "high",
+        "value": 2
+      }
+    ]
+  },
+  {
+    "id": "15",
+    "title": "IDS triage",
+    "field": "alert_count",
+    "threshold": 3,
+    "limit": "Synthetic alert aggregation; no PCAP parsed",
+    "records": [
+      {
+        "id": "normal",
+        "value": 2
+      },
+      {
+        "id": "boundary",
+        "value": 3
+      },
+      {
+        "id": "high",
+        "value": 4
+      }
+    ]
+  },
+  {
+    "id": "16",
+    "title": "SOC automation",
+    "field": "failures",
+    "threshold": 5,
+    "limit": "CSV threshold automation",
+    "records": [
+      {
+        "id": "normal",
+        "value": 4
+      },
+      {
+        "id": "boundary",
+        "value": 5
+      },
+      {
+        "id": "high",
+        "value": 6
+      }
+    ]
+  },
+  {
+    "id": "17",
+    "title": "ISO control gap model",
+    "field": "missing_evidence",
+    "threshold": 1,
+    "limit": "Synthetic missing control evidence; not certification audit",
+    "records": [
+      {
+        "id": "normal",
+        "value": 0
+      },
+      {
+        "id": "boundary",
+        "value": 1
+      },
+      {
+        "id": "high",
+        "value": 2
+      }
+    ]
+  },
+  {
+    "id": "18",
+    "title": "Incident response tabletop",
+    "field": "correlated_signals",
+    "threshold": 3,
+    "limit": "Synthetic multi-signal triage; not a real incident",
+    "records": [
+      {
+        "id": "normal",
+        "value": 2
+      },
+      {
+        "id": "boundary",
+        "value": 3
+      },
+      {
+        "id": "high",
+        "value": 4
+      }
+    ]
+  }
+]
