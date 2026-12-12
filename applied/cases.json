@@ -1,0 +1,900 @@
+[
+  {
+    "id": "01",
+    "title": "Authentication timeline",
+    "key": "account",
+    "field": "event",
+    "pattern": [
+      "4625",
+      "4625",
+      "4624"
+    ],
+    "interpretation": "Failed logons followed by success; verify source and logon type.",
+    "events": [
+      {
+        "account": "case-A",
+        "event": "4625",
+        "minute": 0
+      },
+      {
+        "account": "case-A",
+        "event": "4625",
+        "minute": 1
+      },
+      {
+        "account": "case-A",
+        "event": "4624",
+        "minute": 2
+      },
+      {
+        "account": "case-B",
+        "event": "4624",
+        "minute": 0
+      },
+      {
+        "account": "case-C",
+        "event": "4625",
+        "minute": 0
+      },
+      {
+        "account": "case-C",
+        "event": "4625",
+        "minute": 30
+      },
+      {
+        "account": "case-C",
+        "event": "4624",
+        "minute": 31
+      }
+    ]
+  },
+  {
+    "id": "02",
+    "title": "Brute-force correlation",
+    "key": "source",
+    "field": "event",
+    "pattern": [
+      "fail",
+      "fail",
+      "fail",
+      "success"
+    ],
+    "interpretation": "Three failures followed by success from same source.",
+    "events": [
+      {
+        "source": "case-A",
+        "event": "fail",
+        "minute": 0
+      },
+      {
+        "source": "case-A",
+        "event": "fail",
+        "minute": 1
+      },
+      {
+        "source": "case-A",
+        "event": "fail",
+        "minute": 2
+      },
+      {
+        "source": "case-A",
+        "event": "success",
+        "minute": 3
+      },
+      {
+        "source": "case-B",
+        "event": "fail",
+        "minute": 0
+      },
+      {
+        "source": "case-B",
+        "event": "success",
+        "minute": 1
+      },
+      {
+        "source": "case-C",
+        "event": "fail",
+        "minute": 0
+      },
+      {
+        "source": "case-C",
+        "event": "fail",
+        "minute": 30
+      },
+      {
+        "source": "case-C",
+        "event": "fail",
+        "minute": 31
+      },
+      {
+        "source": "case-C",
+        "event": "success",
+        "minute": 32
+      }
+    ]
+  },
+  {
+    "id": "03",
+    "title": "Phishing triage",
+    "key": "message",
+    "field": "signal",
+    "pattern": [
+      "spf_fail",
+      "reply_mismatch",
+      "external_link"
+    ],
+    "interpretation": "Combined header and link indicators warrant review.",
+    "events": [
+      {
+        "message": "case-A",
+        "signal": "spf_fail",
+        "minute": 0
+      },
+      {
+        "message": "case-A",
+        "signal": "reply_mismatch",
+        "minute": 1
+      },
+      {
+        "message": "case-A",
+        "signal": "external_link",
+        "minute": 2
+      },
+      {
+        "message": "case-B",
+        "signal": "external_link",
+        "minute": 0
+      },
+      {
+        "message": "case-C",
+        "signal": "spf_fail",
+        "minute": 0
+      },
+      {
+        "message": "case-C",
+        "signal": "reply_mismatch",
+        "minute": 30
+      },
+      {
+        "message": "case-C",
+        "signal": "external_link",
+        "minute": 31
+      }
+    ]
+  },
+  {
+    "id": "04",
+    "title": "Network traffic",
+    "key": "host",
+    "field": "signal",
+    "pattern": [
+      "dns",
+      "dns",
+      "rare_destination"
+    ],
+    "interpretation": "Repeated DNS activity plus rare destination; no PCAP parsed.",
+    "events": [
+      {
+        "host": "case-A",
+        "signal": "dns",
+        "minute": 0
+      },
+      {
+        "host": "case-A",
+        "signal": "dns",
+        "minute": 1
+      },
+      {
+        "host": "case-A",
+        "signal": "rare_destination",
+        "minute": 2
+      },
+      {
+        "host": "case-B",
+        "signal": "dns",
+        "minute": 0
+      },
+      {
+        "host": "case-C",
+        "signal": "dns",
+        "minute": 0
+      },
+      {
+        "host": "case-C",
+        "signal": "dns",
+        "minute": 30
+      },
+      {
+        "host": "case-C",
+        "signal": "rare_destination",
+        "minute": 31
+      }
+    ]
+  },
+  {
+    "id": "05",
+    "title": "Ransomware tabletop",
+    "key": "host",
+    "field": "signal",
+    "pattern": [
+      "rename_burst",
+      "canary_change",
+      "backup_error"
+    ],
+    "interpretation": "Correlated file changes and backup error warrant containment review.",
+    "events": [
+      {
+        "host": "case-A",
+        "signal": "rename_burst",
+        "minute": 0
+      },
+      {
+        "host": "case-A",
+        "signal": "canary_change",
+        "minute": 1
+      },
+      {
+        "host": "case-A",
+        "signal": "backup_error",
+        "minute": 2
+      },
+      {
+        "host": "case-B",
+        "signal": "rename_burst",
+        "minute": 0
+      },
+      {
+        "host": "case-C",
+        "signal": "rename_burst",
+        "minute": 0
+      },
+      {
+        "host": "case-C",
+        "signal": "canary_change",
+        "minute": 30
+      },
+      {
+        "host": "case-C",
+        "signal": "backup_error",
+        "minute": 31
+      }
+    ]
+  },
+  {
+    "id": "06",
+    "title": "Sentinel model",
+    "key": "account",
+    "field": "event",
+    "pattern": [
+      "failure",
+      "failure",
+      "success"
+    ],
+    "interpretation": "Reference model for KQL; Sentinel not executed.",
+    "events": [
+      {
+        "account": "case-A",
+        "event": "failure",
+        "minute": 0
+      },
+      {
+        "account": "case-A",
+        "event": "failure",
+        "minute": 1
+      },
+      {
+        "account": "case-A",
+        "event": "success",
+        "minute": 2
+      },
+      {
+        "account": "case-B",
+        "event": "success",
+        "minute": 0
+      },
+      {
+        "account": "case-C",
+        "event": "failure",
+        "minute": 0
+      },
+      {
+        "account": "case-C",
+        "event": "failure",
+        "minute": 30
+      },
+      {
+        "account": "case-C",
+        "event": "success",
+        "minute": 31
+      }
+    ]
+  },
+  {
+    "id": "07",
+    "title": "Splunk model",
+    "key": "source",
+    "field": "event",
+    "pattern": [
+      "failure",
+      "failure",
+      "success"
+    ],
+    "interpretation": "Reference model for SPL; Splunk not executed.",
+    "events": [
+      {
+        "source": "case-A",
+        "event": "failure",
+        "minute": 0
+      },
+      {
+        "source": "case-A",
+        "event": "failure",
+        "minute": 1
+      },
+      {
+        "source": "case-A",
+        "event": "success",
+        "minute": 2
+      },
+      {
+        "source": "case-B",
+        "event": "failure",
+        "minute": 0
+      },
+      {
+        "source": "case-C",
+        "event": "failure",
+        "minute": 0
+      },
+      {
+        "source": "case-C",
+        "event": "failure",
+        "minute": 30
+      },
+      {
+        "source": "case-C",
+        "event": "success",
+        "minute": 31
+      }
+    ]
+  },
+  {
+    "id": "08",
+    "title": "Disk artifact timeline",
+    "key": "file",
+    "field": "artifact",
+    "pattern": [
+      "created",
+      "deleted",
+      "recovered"
+    ],
+    "interpretation": "Synthetic artifact sequence; no disk image parsed.",
+    "events": [
+      {
+        "file": "case-A",
+        "artifact": "created",
+        "minute": 0
+      },
+      {
+        "file": "case-A",
+        "artifact": "deleted",
+        "minute": 1
+      },
+      {
+        "file": "case-A",
+        "artifact": "recovered",
+        "minute": 2
+      },
+      {
+        "file": "case-B",
+        "artifact": "created",
+        "minute": 0
+      },
+      {
+        "file": "case-C",
+        "artifact": "created",
+        "minute": 0
+      },
+      {
+        "file": "case-C",
+        "artifact": "deleted",
+        "minute": 30
+      },
+      {
+        "file": "case-C",
+        "artifact": "recovered",
+        "minute": 31
+      }
+    ]
+  },
+  {
+    "id": "09",
+    "title": "Memory artifact triage",
+    "key": "process",
+    "field": "artifact",
+    "pattern": [
+      "unsigned",
+      "unexpected_parent",
+      "network"
+    ],
+    "interpretation": "Synthetic process records; no memory image parsed.",
+    "events": [
+      {
+        "process": "case-A",
+        "artifact": "unsigned",
+        "minute": 0
+      },
+      {
+        "process": "case-A",
+        "artifact": "unexpected_parent",
+        "minute": 1
+      },
+      {
+        "process": "case-A",
+        "artifact": "network",
+        "minute": 2
+      },
+      {
+        "process": "case-B",
+        "artifact": "network",
+        "minute": 0
+      },
+      {
+        "process": "case-C",
+        "artifact": "unsigned",
+        "minute": 0
+      },
+      {
+        "process": "case-C",
+        "artifact": "unexpected_parent",
+        "minute": 30
+      },
+      {
+        "process": "case-C",
+        "artifact": "network",
+        "minute": 31
+      }
+    ]
+  },
+  {
+    "id": "10",
+    "title": "USB artifact correlation",
+    "key": "device",
+    "field": "artifact",
+    "pattern": [
+      "registry",
+      "setupapi",
+      "mount"
+    ],
+    "interpretation": "Connection corroboration does not establish copying.",
+    "events": [
+      {
+        "device": "case-A",
+        "artifact": "registry",
+        "minute": 0
+      },
+      {
+        "device": "case-A",
+        "artifact": "setupapi",
+        "minute": 1
+      },
+      {
+        "device": "case-A",
+        "artifact": "mount",
+        "minute": 2
+      },
+      {
+        "device": "case-B",
+        "artifact": "registry",
+        "minute": 0
+      },
+      {
+        "device": "case-C",
+        "artifact": "registry",
+        "minute": 0
+      },
+      {
+        "device": "case-C",
+        "artifact": "setupapi",
+        "minute": 30
+      },
+      {
+        "device": "case-C",
+        "artifact": "mount",
+        "minute": 31
+      }
+    ]
+  },
+  {
+    "id": "11",
+    "title": "AD privilege audit",
+    "key": "account",
+    "field": "signal",
+    "pattern": [
+      "privileged",
+      "stale",
+      "no_mfa"
+    ],
+    "interpretation": "Synthetic identity risk; verify controls and ownership.",
+    "events": [
+      {
+        "account": "case-A",
+        "signal": "privileged",
+        "minute": 0
+      },
+      {
+        "account": "case-A",
+        "signal": "stale",
+        "minute": 1
+      },
+      {
+        "account": "case-A",
+        "signal": "no_mfa",
+        "minute": 2
+      },
+      {
+        "account": "case-B",
+        "signal": "privileged",
+        "minute": 0
+      },
+      {
+        "account": "case-C",
+        "signal": "privileged",
+        "minute": 0
+      },
+      {
+        "account": "case-C",
+        "signal": "stale",
+        "minute": 30
+      },
+      {
+        "account": "case-C",
+        "signal": "no_mfa",
+        "minute": 31
+      }
+    ]
+  },
+  {
+    "id": "12",
+    "title": "Vulnerability prioritization",
+    "key": "asset",
+    "field": "signal",
+    "pattern": [
+      "critical",
+      "exposed",
+      "unpatched"
+    ],
+    "interpretation": "Prioritize exposed unpatched critical findings; no live scan.",
+    "events": [
+      {
+        "asset": "case-A",
+        "signal": "critical",
+        "minute": 0
+      },
+      {
+        "asset": "case-A",
+        "signal": "exposed",
+        "minute": 1
+      },
+      {
+        "asset": "case-A",
+        "signal": "unpatched",
+        "minute": 2
+      },
+      {
+        "asset": "case-B",
+        "signal": "critical",
+        "minute": 0
+      },
+      {
+        "asset": "case-C",
+        "signal": "critical",
+        "minute": 0
+      },
+      {
+        "asset": "case-C",
+        "signal": "exposed",
+        "minute": 30
+      },
+      {
+        "asset": "case-C",
+        "signal": "unpatched",
+        "minute": 31
+      }
+    ]
+  },
+  {
+    "id": "13",
+    "title": "Threat intelligence",
+    "key": "indicator",
+    "field": "signal",
+    "pattern": [
+      "source_a",
+      "source_b",
+      "local_match"
+    ],
+    "interpretation": "Corroboration supports triage, not attribution.",
+    "events": [
+      {
+        "indicator": "case-A",
+        "signal": "source_a",
+        "minute": 0
+      },
+      {
+        "indicator": "case-A",
+        "signal": "source_b",
+        "minute": 1
+      },
+      {
+        "indicator": "case-A",
+        "signal": "local_match",
+        "minute": 2
+      },
+      {
+        "indicator": "case-B",
+        "signal": "source_a",
+        "minute": 0
+      },
+      {
+        "indicator": "case-C",
+        "signal": "source_a",
+        "minute": 0
+      },
+      {
+        "indicator": "case-C",
+        "signal": "source_b",
+        "minute": 30
+      },
+      {
+        "indicator": "case-C",
+        "signal": "local_match",
+        "minute": 31
+      }
+    ]
+  },
+  {
+    "id": "14",
+    "title": "PowerShell detection",
+    "key": "process",
+    "field": "signal",
+    "pattern": [
+      "encoded",
+      "unexpected_parent",
+      "network"
+    ],
+    "interpretation": "Multiple indicators warrant review; no malicious payload.",
+    "events": [
+      {
+        "process": "case-A",
+        "signal": "encoded",
+        "minute": 0
+      },
+      {
+        "process": "case-A",
+        "signal": "unexpected_parent",
+        "minute": 1
+      },
+      {
+        "process": "case-A",
+        "signal": "network",
+        "minute": 2
+      },
+      {
+        "process": "case-B",
+        "signal": "encoded",
+        "minute": 0
+      },
+      {
+        "process": "case-C",
+        "signal": "encoded",
+        "minute": 0
+      },
+      {
+        "process": "case-C",
+        "signal": "unexpected_parent",
+        "minute": 30
+      },
+      {
+        "process": "case-C",
+        "signal": "network",
+        "minute": 31
+      }
+    ]
+  },
+  {
+    "id": "15",
+    "title": "IDS correlation",
+    "key": "flow",
+    "field": "signal",
+    "pattern": [
+      "ids_alert",
+      "dns",
+      "outbound"
+    ],
+    "interpretation": "Correlate synthetic IDS and flow records.",
+    "events": [
+      {
+        "flow": "case-A",
+        "signal": "ids_alert",
+        "minute": 0
+      },
+      {
+        "flow": "case-A",
+        "signal": "dns",
+        "minute": 1
+      },
+      {
+        "flow": "case-A",
+        "signal": "outbound",
+        "minute": 2
+      },
+      {
+        "flow": "case-B",
+        "signal": "dns",
+        "minute": 0
+      },
+      {
+        "flow": "case-C",
+        "signal": "ids_alert",
+        "minute": 0
+      },
+      {
+        "flow": "case-C",
+        "signal": "dns",
+        "minute": 30
+      },
+      {
+        "flow": "case-C",
+        "signal": "outbound",
+        "minute": 31
+      }
+    ]
+  },
+  {
+    "id": "16",
+    "title": "SOC automation",
+    "key": "account",
+    "field": "event",
+    "pattern": [
+      "fail",
+      "fail",
+      "success"
+    ],
+    "interpretation": "Automated event grouping and sequence detection.",
+    "events": [
+      {
+        "account": "case-A",
+        "event": "fail",
+        "minute": 0
+      },
+      {
+        "account": "case-A",
+        "event": "fail",
+        "minute": 1
+      },
+      {
+        "account": "case-A",
+        "event": "success",
+        "minute": 2
+      },
+      {
+        "account": "case-B",
+        "event": "success",
+        "minute": 0
+      },
+      {
+        "account": "case-C",
+        "event": "fail",
+        "minute": 0
+      },
+      {
+        "account": "case-C",
+        "event": "fail",
+        "minute": 30
+      },
+      {
+        "account": "case-C",
+        "event": "success",
+        "minute": 31
+      }
+    ]
+  },
+  {
+    "id": "17",
+    "title": "Control evidence review",
+    "key": "control",
+    "field": "signal",
+    "pattern": [
+      "required",
+      "missing_evidence",
+      "overdue"
+    ],
+    "interpretation": "Potential gap requires owner confirmation; not an ISO audit.",
+    "events": [
+      {
+        "control": "case-A",
+        "signal": "required",
+        "minute": 0
+      },
+      {
+        "control": "case-A",
+        "signal": "missing_evidence",
+        "minute": 1
+      },
+      {
+        "control": "case-A",
+        "signal": "overdue",
+        "minute": 2
+      },
+      {
+        "control": "case-B",
+        "signal": "required",
+        "minute": 0
+      },
+      {
+        "control": "case-C",
+        "signal": "required",
+        "minute": 0
+      },
+      {
+        "control": "case-C",
+        "signal": "missing_evidence",
+        "minute": 30
+      },
+      {
+        "control": "case-C",
+        "signal": "overdue",
+        "minute": 31
+      }
+    ]
+  },
+  {
+    "id": "18",
+    "title": "Incident response",
+    "key": "host",
+    "field": "signal",
+    "pattern": [
+      "initial_alert",
+      "identity_alert",
+      "network_alert"
+    ],
+    "interpretation": "Cross-source synthetic triage and timeline.",
+    "events": [
+      {
+        "host": "case-A",
+        "signal": "initial_alert",
+        "minute": 0
+      },
+      {
+        "host": "case-A",
+        "signal": "identity_alert",
+        "minute": 1
+      },
+      {
+        "host": "case-A",
+        "signal": "network_alert",
+        "minute": 2
+      },
+      {
+        "host": "case-B",
+        "signal": "initial_alert",
+        "minute": 0
+      },
+      {
+        "host": "case-C",
+        "signal": "initial_alert",
+        "minute": 0
+      },
+      {
+        "host": "case-C",
+        "signal": "identity_alert",
+        "minute": 30
+      },
+      {
+        "host": "case-C",
+        "signal": "network_alert",
+        "minute": 31
+      }
+    ]
+  }
+]
